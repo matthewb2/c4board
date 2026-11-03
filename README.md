@@ -1,10 +1,10 @@
 ## run test server
-php spark server
+php spark serve
 
-## admin users
+## admin/users page
 http://localhost:8080/c4bbs/admin/users
 
-## admin posts
+## admin/posts page
 http://localhost:8080/c4bbs/admin/posts
 
 

@@ -6,6 +6,7 @@
     <title>관리자 모드 - <?= $title ?? '대시보드' ?></title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
     <style>body { font-family: 'Noto Sans KR', sans-serif; }</style>
 </head>
 <body class="bg-gray-100 flex h-screen overflow-hidden">
@@ -15,15 +16,15 @@
             <h1 class="text-xl font-bold tracking-widest text-blue-400">ADMIN PANEL</h1>
         </div>
         <nav class="mt-6 flex-1 px-4 space-y-2">
-            <a href="<?= base_url('admin/posts') ?>" 
-               class="flex items-center px-4 py-3 text-sm font-medium rounded-lg hover:bg-slate-800 transition-colors <?= ($activeMenu == 'posts') ? 'bg-blue-600 text-white' : 'text-slate-400' ?>">
-                게시판 관리
-            </a>
-            <a href="<?= base_url('admin/users') ?>" 
-               class="flex items-center px-4 py-3 text-sm font-medium rounded-lg hover:bg-slate-800 transition-colors <?= ($activeMenu == 'users') ? 'bg-blue-600 text-white' : 'text-slate-400' ?>">
-                회원 관리
-            </a>
-        </nav>
+    <a href="<?= base_url('admin/posts') ?>" 
+       class="flex items-center px-4 py-3 text-sm font-medium rounded-lg hover:bg-slate-800 transition-colors <?= ($activeMenu == 'posts') ? 'bg-blue-600 text-white' : 'text-slate-400' ?>">
+        <i class="bi bi-file-earmark-text text-lg mr-3"></i> 게시판 관리
+    </a>
+    <a href="<?= base_url('admin/users') ?>" 
+       class="flex items-center px-4 py-3 text-sm font-medium rounded-lg hover:bg-slate-800 transition-colors <?= ($activeMenu == 'users') ? 'bg-blue-600 text-white' : 'text-slate-400' ?>">
+        <i class="bi bi-people text-lg mr-3"></i> 회원 관리
+    </a>
+</nav>
         <div class="p-4 border-t border-slate-800">
             <a href="<?= base_url('list') ?>" class="block text-center text-xs text-slate-500 hover:text-white underline">게시판 돌아가기</a>
         </div>

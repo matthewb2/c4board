@@ -3,8 +3,9 @@
 <?= $this->section('content') ?>
 <div class="flex justify-between items-center mb-6">
     <p class="text-gray-600">현재 생성된 게시판 목록입니다.</p>
-    <a href="<?= base_url('admin/boardCreate') ?>" class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 shadow-sm transition">
-        + 새 게시판 생성
+    <!-- 새 게시판 생성 버튼에 플러스 아이콘 추가 -->
+    <a href="<?= base_url('admin/boardCreate') ?>" class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 shadow-sm transition flex items-center gap-1.5">
+        <i class="bi bi-plus-lg"></i> 새 게시판 생성
     </a>
 </div>
 
@@ -30,16 +31,26 @@
                     <td class="p-4"><span class="bg-gray-100 text-gray-600 px-2 py-1 rounded text-xs font-mono"><?= $board['code'] ?></span></td>
                     <td class="p-4 text-center">
                         <?php if ($board['is_active']): ?>
-                            <span class="text-green-600 bg-green-50 px-2 py-1 rounded-full text-xs italic">Active</span>
+                            <!-- Active 상태 아이콘 추가 -->
+                            <span class="inline-flex items-center gap-1 text-green-600 bg-green-50 px-2 py-1 rounded-full text-xs italic">
+                                <i class="bi bi-check-circle-fill"></i> Active
+                            </span>
                         <?php else: ?>
-                            <span class="text-gray-400 bg-gray-50 px-2 py-1 rounded-full text-xs">Disabled</span>
+                            <!-- Disabled 상태 아이콘 추가 -->
+                            <span class="inline-flex items-center gap-1 text-gray-400 bg-gray-50 px-2 py-1 rounded-full text-xs">
+                                <i class="bi bi-dash-circle"></i> Disabled
+                            </span>
                         <?php endif; ?>
                     </td>
                     <td class="p-4 text-center space-x-3">
-                        <a href="<?= base_url('admin/boardPosts/' . $board['id']) ?>" class="text-blue-600 hover:underline font-medium">
-                            게시글 보기
+                        <!-- 게시글 보기 아이콘 추가 -->
+                        <a href="<?= base_url('admin/boardPosts/' . $board['id']) ?>" class="text-blue-600 hover:underline font-medium inline-flex items-center gap-1">
+                            <i class="bi bi-file-text"></i> 게시글 보기
                         </a>
-                        <a href="<?= base_url('admin/boardEdit/' . $board['id']) ?>" class="text-gray-600 hover:text-blue-600 font-bold">설정</a>
+                        <!-- 설정 아이콘 추가 -->
+                        <a href="<?= base_url('admin/boardEdit/' . $board['id']) ?>" class="text-gray-600 hover:text-blue-600 font-bold inline-flex items-center gap-1">
+                            <i class="bi bi-gear"></i> 설정
+                        </a>
                     </td>
                 </tr>
             <?php endforeach; ?>
