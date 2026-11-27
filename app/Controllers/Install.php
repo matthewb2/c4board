@@ -99,6 +99,7 @@ EOD;
             title VARCHAR(50) NOT NULL,
             description TEXT,
             categories VARCHAR(255),
+            skin VARCHAR(50) NOT NULL DEFAULT 'default',
             is_active TINYINT(1) DEFAULT 1,
             created_at DATETIME,
             updated_at DATETIME

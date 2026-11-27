@@ -36,6 +36,24 @@
                       class="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-blue-500 outline-none transition-all"><?= old('description') ?></textarea>
         </div>
 
+        <div>
+            <label class="block text-sm font-semibold text-gray-700 mb-2">카테고리 설정</label>
+            <input type="text" name="categories" value="<?= old('categories') ?>" placeholder="예: 질문,답변,정보"
+                   class="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-blue-500 outline-none transition-all">
+            <p class="text-xs text-gray-400 mt-1">* 콤마(,)로 구분하여 입력하세요. 비워두면 카테고리를 사용하지 않습니다.</p>
+        </div>
+
+        <div>
+            <label class="block text-sm font-semibold text-gray-700 mb-2">스킨</label>
+            <select name="skin" class="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-blue-500 outline-none transition-all bg-white">
+                <?php foreach (($skins ?? ['default']) as $skin): ?>
+                    <?php $skinValue = (string) $skin; ?>
+                    <option value="<?= esc($skinValue) ?>" <?= old('skin', 'default') === $skinValue ? 'selected' : '' ?>><?= esc($skinValue) ?></option>
+                <?php endforeach; ?>
+            </select>
+            <p class="text-xs text-gray-400 mt-1">* <code>app/Views/skins/{스킨명}/</code>에 list/view/create/edit 템플릿이 있으면 사용됩니다.</p>
+        </div>
+
         <div class="flex items-center space-x-3">
             <input type="checkbox" name="is_active" id="is_active" value="1" checked
                    class="w-4 h-4 text-blue-600 border-gray-300 rounded focus:ring-blue-500">

@@ -10,10 +10,10 @@
         <div class="flex justify-between items-center mb-6">
             <h2 class="text-xl md:text-2xl font-bold text-gray-800 flex items-center gap-2">
                 <i class="bi bi-list-ul text-blue-600"></i>
-                <span>게시글 목록</span>
+                <span><?= esc($board['title'] ?? '게시글 목록') ?></span>
             </h2>
             <?php if (session()->get('isLoggedIn')): ?>
-                <a href="<?= base_url('create') ?>" class="inline-flex items-center gap-1.5 bg-blue-600 text-white px-4 py-2 rounded-lg shadow-sm text-sm font-bold hover:bg-blue-700 transition">
+                <a href="<?= base_url('create' . (!empty($board['id']) ? '?board_id=' . $board['id'] : '')) ?>" class="inline-flex items-center gap-1.5 bg-blue-600 text-white px-4 py-2 rounded-lg shadow-sm text-sm font-bold hover:bg-blue-700 transition">
                     <i class="bi bi-pencil-square"></i>
                     <span>글쓰기</span>
                 </a>
@@ -26,9 +26,11 @@
                 <span>등록된 게시글이 없습니다.</span>
             </div>
         <?php else: ?>
+            <?php $totalPosts = count($posts); ?>
 
             <div class="space-y-3 md:hidden">
-                <?php foreach ($posts as $post): ?>
+                <?php foreach ($posts as $i => $post): ?>
+                    <?php $seq = $totalPosts - $i; ?>
                     <div class="bg-white rounded-xl shadow-sm border border-gray-100 active:bg-gray-50 transition-colors">
                         <a href="<?= base_url('view/' . $post['id']) ?>" class="block p-4">
                             <div class="mb-2">
@@ -66,7 +68,7 @@
                 <table class="w-full text-left">
                     <thead class="bg-gray-50 border-b border-gray-100">
                         <tr>
-                            <th class="px-6 py-4 text-sm font-bold text-gray-500 w-16 text-center">ID</th>
+                            <th class="px-6 py-4 text-sm font-bold text-gray-500 w-20 text-center">번호</th>
                             <th class="px-6 py-4 text-sm font-bold text-gray-500">제목</th>
                             <th class="px-6 py-4 text-sm font-bold text-gray-500 w-32 text-center">
                                 <span class="inline-flex items-center justify-center gap-1">
@@ -89,9 +91,10 @@
                         </tr>
                     </thead>
                     <tbody class="divide-y divide-gray-100">
-                        <?php foreach ($posts as $post): ?>
+                        <?php foreach ($posts as $i => $post): ?>
+                            <?php $seq = $totalPosts - $i; ?>
                             <tr class="hover:bg-gray-50 transition-colors">
-                                <td class="px-6 py-4 text-sm text-gray-400 text-center"><?= $post['id'] ?></td>
+                                <td class="px-6 py-4 text-sm text-gray-400 text-center"><?= $seq ?></td>
                                 <td class="px-6 py-4">
                                     <a href="<?= base_url('view/' . $post['id']) ?>" class="text-gray-900 hover:text-blue-600 font-medium">
                                         <?php if (!empty($post['category'])): ?>

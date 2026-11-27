@@ -9,7 +9,7 @@ class BoardConfigModel extends Model
     protected $table      = 'board_configs';
     protected $primaryKey = 'id';
 
-    protected $allowedFields = ['code', 'title', 'description', 'categories', 'is_active'];
+    protected $allowedFields = ['code', 'title', 'description', 'categories', 'skin', 'is_active'];
 
     protected $useTimestamps = true;
     protected $createdField  = 'created_at';

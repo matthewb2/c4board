@@ -24,6 +24,10 @@
        class="flex items-center px-4 py-3 text-sm font-medium rounded-lg hover:bg-slate-800 transition-colors <?= ($activeMenu == 'users') ? 'bg-blue-600 text-white' : 'text-slate-400' ?>">
         <i class="bi bi-people text-lg mr-3"></i> 회원 관리
     </a>
+    <a href="<?= base_url('admin/layout') ?>" 
+       class="flex items-center px-4 py-3 text-sm font-medium rounded-lg hover:bg-slate-800 transition-colors <?= ($activeMenu == 'layout') ? 'bg-blue-600 text-white' : 'text-slate-400' ?>">
+        <i class="bi bi-layout-text-window-reverse text-lg mr-3"></i> 레이아웃
+    </a>
 </nav>
         <div class="p-4 border-t border-slate-800">
             <a href="<?= base_url('list') ?>" class="block text-center text-xs text-slate-500 hover:text-white underline">게시판 돌아가기</a>

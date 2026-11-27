@@ -1,3 +1,10 @@
+<?php
+$__customHeader = WRITEPATH . 'layout/custom_header.html';
+if (is_file($__customHeader)) {
+    echo file_get_contents($__customHeader);
+    return;
+}
+?>
 <!DOCTYPE html>
 <html lang="ko">
 

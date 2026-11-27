@@ -14,6 +14,7 @@ $routes->group('c4bbs', function ($routes) {
 
     // 상세 보기: localhost:8080/c4bbs/view/(:num)
     // (:num)은 게시글의 ID 값을 의미합니다.
+    $routes->get('view', 'Board::view');
     $routes->get('view/(:num)', 'Board::view/$1');
 
     // 글쓰기 및 기타 기능
@@ -34,6 +35,9 @@ $routes->group('c4bbs', function ($routes) {
     $routes->get('logout', 'Auth::logout');
 
     // 관리자 페이지 라우트
+    $routes->get('admin/layout', 'Admin::layout');
+    $routes->post('admin/layout/update', 'Admin::layoutUpdate');
+    $routes->post('admin/layout/reset', 'Admin::layoutReset');
     $routes->get('admin/posts', 'Admin::posts');
     $routes->get('admin/users', 'Admin::users');
 

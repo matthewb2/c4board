@@ -34,11 +34,15 @@ class PostModel extends Model
         $date->setTimezone(new \DateTimeZone('Asia/Seoul'));
         return $date->format('Y-m-d H:i:s');
     }
-    public function getPostsWithNickname()
+    public function getPostsWithNickname($boardId = null)
     {
-        return $this->select('posts.*, users.nickname as writer_nickname')
-            ->join('users', 'users.id = posts.user_id', 'left')
-            ->orderBy('posts.id', 'DESC')
-            ->findAll();
+        $builder = $this->select('posts.*, users.nickname as writer_nickname')
+            ->join('users', 'users.id = posts.user_id', 'left');
+
+        if ($boardId !== null) {
+            $builder->where('posts.board_id', $boardId);
+        }
+
+        return $builder->orderBy('posts.id', 'DESC')->findAll();
     }
 }

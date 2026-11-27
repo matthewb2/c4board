@@ -6,16 +6,45 @@ use App\Models\PostModel;
 
 class Board extends BaseController
 {
+    private function getDefaultSkin(): string
+    {
+        $path = WRITEPATH . 'layout/settings.json';
+        if (!is_file($path)) {
+            return 'default';
+        }
+
+        $decoded = json_decode((string) file_get_contents($path), true);
+        $skin = preg_replace('/[^a-zA-Z0-9_-]/', '', (string) ($decoded['default_skin'] ?? 'default'));
+        return $skin !== '' ? $skin : 'default';
+    }
+
     public function index()
     {
         $model = new PostModel();
-        // 조인된 데이터를 가져오도록 변경
-        $data['posts'] = $model->getPostsWithNickname();
+        $boardModel = new \App\Models\BoardConfigModel();
+
+        $code = trim((string) $this->request->getGet('id'));
+        $board = null;
+
+        if ($code !== '') {
+            $board = $boardModel->where('code', $code)->first();
+            if (!$board) {
+                throw \CodeIgniter\Exceptions\PageNotFoundException::forPageNotFound();
+            }
+        }
+
+        $boardId = $board['id'] ?? null;
+        $data['posts'] = $model->getPostsWithNickname($boardId);
         $data['model'] = $model; // 시간 변환 메서드 사용을 위해 모델 전달
+        $data['board'] = $board;
+        $data['title'] = $board['title'] ?? '게시글 목록';
+
+        $skin = $board['skin'] ?? $this->getDefaultSkin();
+        $data['skin'] = $skin;
 
         // 반드시 echo를 붙여서 차례대로 출력해야 합니다.
         echo view('layout/header', $data);
-        echo view('board/list', $data);
+        echo view(\App\Libraries\SkinResolver::resolveView($skin, 'list'), $data);
         echo view('layout/footer');
     }
 
@@ -23,33 +52,62 @@ class Board extends BaseController
     public function view($id = null)
     {
         $model = new PostModel();
+        $boardModel = new \App\Models\BoardConfigModel();
 
-        // 1. 해당 ID의 게시글 가져오기
-        $post = $model->find($id);
+        $boardCode = trim((string) $this->request->getGet('id'));
+        $postNo = $this->request->getGet('no');
 
-        // 2. 게시글이 없는 경우 404 에러 처리
-        if (!$post) {
-            //throw PageNotFoundException::forPageNotFound("{$id}번 게시글을 찾을 수 없습니다.");
+        $board = null;
+        $post = null;
+
+        if ($boardCode !== '' && $postNo !== null && $postNo !== '') {
+            $board = $boardModel->where('code', $boardCode)->first();
+            if (!$board) {
+                throw \CodeIgniter\Exceptions\PageNotFoundException::forPageNotFound();
+            }
+
+            $post = $model->where('board_id', $board['id'])->where($model->getTable() . '.id', $postNo)->first();
+            if (!$post) {
+                throw \CodeIgniter\Exceptions\PageNotFoundException::forPageNotFound();
+            }
+        } else {
+            $postId = $postNo !== null && $postNo !== '' ? $postNo : $id;
+            $post = $model->find($postId);
+
+            if (!$post) {
+                throw \CodeIgniter\Exceptions\PageNotFoundException::forPageNotFound();
+            }
+
+            $board = $boardModel->find($post['board_id'] ?? null);
+            if ($boardCode !== '' && (!$board || ($board['code'] ?? '') !== $boardCode)) {
+                throw \CodeIgniter\Exceptions\PageNotFoundException::forPageNotFound();
+            }
         }
 
         // 3. 조회수 증가 (선택 사항)
-        $model->update($id, ['views' => $post['views'] + 1]);
+        $model->update($post['id'], ['views' => $post['views'] + 1]);
+        $post['views'] = (int) ($post['views'] ?? 0) + 1;
+
+        $skin = $board['skin'] ?? $this->getDefaultSkin();
 
         $data = [
             'post'  => $post,
             'model' => $model, // 뷰에서 convertToKST() 사용을 위해 전달
+            'board' => $board,
+            'skin'  => $skin,
         ];
 
         //return view('board/view', $data);
         echo view('layout/header', $data);
-        echo view('board/view', $data);
+        echo view(\App\Libraries\SkinResolver::resolveView($skin, 'view'), $data);
         echo view('layout/footer');
     }
 
-    public function create($board_id = 1) // 기본값은 공지사항(1)으로 설정
+    public function create($board_id = null) // 기본값은 공지사항(1)으로 설정
     {
         $boardModel = new \App\Models\BoardConfigModel();
-        $board = $boardModel->find($board_id);
+        $boardId = $board_id ?? $this->request->getGet('board_id') ?? $this->request->getGet('id') ?? 1;
+        $board = $boardModel->find($boardId);
 
         if (!$board) throw \CodeIgniter\Exceptions\PageNotFoundException::forPageNotFound();
 
@@ -59,14 +117,17 @@ class Board extends BaseController
             $categories = explode(',', $board['categories']);
         }
 
+        $skin = $board['skin'] ?? $this->getDefaultSkin();
         $data = [
             'title'      => $board['title'] . ' 글쓰기',
-            'board_id'      => $board_id,
-            'categories' => $categories
+            'board_id'   => $board['id'],
+            'categories' => $categories,
+            'board'      => $board,
+            'skin'       => $skin,
         ];
 
         echo view('layout/header', $data);
-        echo view('board/create', $data);
+        echo view(\App\Libraries\SkinResolver::resolveView($skin, 'create'), $data);
         echo view('layout/footer');
     }
     public function store()
@@ -146,14 +207,17 @@ class Board extends BaseController
             $categories = explode(',', $board['categories']);
         }
 
+        $skin = $board['skin'] ?? $this->getDefaultSkin();
         $data = [
             'title'      => '게시글 수정',
             'post'       => $post,
-            'categories' => $categories // 카테고리 배열 전달
+            'categories' => $categories, // 카테고리 배열 전달
+            'board'      => $board,
+            'skin'       => $skin,
         ];
 
         echo view('layout/header', $data);
-        echo view('board/edit', $data);
+        echo view(\App\Libraries\SkinResolver::resolveView($skin, 'edit'), $data);
         echo view('layout/footer');
     }
 

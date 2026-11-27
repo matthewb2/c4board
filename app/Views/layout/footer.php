@@ -1,3 +1,10 @@
+<?php
+$__customFooter = WRITEPATH . 'layout/custom_footer.html';
+if (is_file($__customFooter)) {
+    echo file_get_contents($__customFooter);
+    return;
+}
+?>
 </main>
 
 <footer class="bg-white border-t border-gray-200 mt-20">
