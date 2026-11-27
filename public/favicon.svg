@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <defs>
+    <linearGradient id="c4-favicon-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FF512F" />
+      <stop offset="100%" stop-color="#DD2476" />
+    </linearGradient>
+  </defs>
+
+  <rect x="4" y="4" width="56" height="56" rx="14" fill="url(#c4-favicon-grad)" />
+  <rect x="16" y="17" width="32" height="6" rx="3" fill="#FFFFFF" opacity="0.92" />
+
+  <path d="M 28 29 H 20 C 17.8 29 16 30.8 16 33 V 43 C 16 45.2 17.8 47 20 47 H 28" fill="none" stroke="#FFFFFF" stroke-width="4.8" stroke-linecap="round" />
+
+  <path d="M 42 29 V 47 M 35 39 H 48 M 35 29 V 39" fill="none" stroke="#FFFFFF" stroke-width="4.8" stroke-linecap="round" stroke-linejoin="round" />
+</svg>

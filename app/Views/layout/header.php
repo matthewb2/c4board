@@ -5,6 +5,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title><?= $title ?? 'C4 게시판' ?></title>
+    <!-- 파비콘 연결 -->
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
     <!-- Bootstrap Icons CDN (헤더 레이아웃에 이미 있다면 생략 가능) -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
     <script src="https://cdn.tailwindcss.com"></script>
@@ -23,9 +25,32 @@
         <div class="max-w-5xl mx-auto px-4">
             <div class="flex justify-between items-center h-16">
                 <div class="flex items-center space-x-4">
-                    <a href="<?= base_url('list') ?>" class="inline-flex items-center gap-2 text-xl font-bold tracking-tighter">
-                   
-                        <span>C4<span class="text-blue-400">Board</span></span>
+                    <a href="<?= base_url('list') ?>" class="inline-flex items-center">
+                        <!-- h-12 w-auto 클래스를 추가하여 헤더(h-16) 높이에 깔끔하게 맞춤 -->
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 265 80" class="h-12 w-auto">
+                            <defs>
+                                <linearGradient id="c4-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" stop-color="#FF512F" />
+                                    <stop offset="100%" stop-color="#DD2476" />
+                                </linearGradient>
+                            </defs>
+
+                            <g transform="translate(4, 12)">
+                                <rect x="0" y="0" width="56" height="56" rx="14" fill="url(#c4-grad)" />
+                                <rect x="12" y="13" width="32" height="6" rx="3" fill="#FFFFFF" opacity="0.9" />
+                                <path d="M 24 25 H 16 C 13.8 25 12 26.8 12 29 V 39 C 12 41.2 13.8 43 16 43 H 24" 
+                                      fill="none" stroke="#FFFFFF" stroke-width="4.5" stroke-linecap="round" />
+                                <path d="M 38 25 V 43 M 31 35 H 44 M 31 25 V 35" 
+                                      fill="none" stroke="#FFFFFF" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" />
+                            </g>
+
+                            <g transform="translate(74, 51)">
+                                <text font-family="'Noto Sans KR', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" 
+                                      font-size="34" font-weight="800" letter-spacing="-0.8">
+                                    <tspan fill="#FF6B4A">c4</tspan><tspan fill="#F8FAFC">board</tspan>
+                                </text>
+                            </g>
+                        </svg>
                     </a>
                 </div>
                 <div class="flex items-center space-x-4">
