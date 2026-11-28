@@ -24,17 +24,26 @@ class Board extends BaseController
         $boardModel = new \App\Models\BoardConfigModel();
 
         $code = trim((string) $this->request->getGet('id'));
-        $board = null;
 
-        if ($code !== '') {
-            $board = $boardModel->where('code', $code)->first();
-            if (!$board) {
-                throw \CodeIgniter\Exceptions\PageNotFoundException::forPageNotFound();
-            }
+        if ($code === '') {
+            $data = [
+                'title'            => '메인',
+                'boardRecentPosts' => $model->getRecentPostsByBoard(5, true),
+                'skin'             => $this->getDefaultSkin(),
+            ];
+
+            echo view('layout/header', $data);
+            echo view(\App\Libraries\SkinResolver::resolveView($data['skin'], 'home'), $data);
+            echo view('layout/footer');
+            return;
         }
 
-        $boardId = $board['id'] ?? null;
-        $data['posts'] = $model->getPostsWithNickname($boardId);
+        $board = $boardModel->where('code', $code)->first();
+        if (!$board) {
+            throw \CodeIgniter\Exceptions\PageNotFoundException::forPageNotFound();
+        }
+
+        $data['posts'] = $model->getPostsWithNickname($board['id']);
         $data['model'] = $model; // 시간 변환 메서드 사용을 위해 모델 전달
         $data['board'] = $board;
         $data['title'] = $board['title'] ?? '게시글 목록';

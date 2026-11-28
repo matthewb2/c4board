@@ -45,4 +45,42 @@ class PostModel extends Model
 
         return $builder->orderBy('posts.id', 'DESC')->findAll();
     }
+
+    public function getRecentPosts(int $limit = 5): array
+    {
+        $limit = max(1, min(20, $limit));
+
+        return $this->select('posts.id, posts.board_id, posts.title, posts.created_at, posts.category, board_configs.code as board_code, board_configs.title as board_title')
+            ->join('board_configs', 'board_configs.id = posts.board_id', 'left')
+            ->where('posts.deleted_at', null)
+            ->orderBy('posts.id', 'DESC')
+            ->findAll($limit);
+    }
+
+    public function getRecentPostsByBoard(int $limitPerBoard = 5, bool $activeOnly = true): array
+    {
+        $limitPerBoard = max(1, min(20, $limitPerBoard));
+
+        $boardModel = new \App\Models\BoardConfigModel();
+        $boardQuery = $boardModel->orderBy('id', 'ASC');
+        if ($activeOnly) {
+            $boardQuery->where('is_active', 1);
+        }
+        $boards = $boardQuery->findAll();
+
+        $result = [];
+        foreach ($boards as $board) {
+            $posts = $this->select('posts.id, posts.board_id, posts.title, posts.created_at, posts.category, posts.writer, users.nickname as writer_nickname')
+                ->join('users', 'users.id = posts.user_id', 'left')
+                ->where('posts.board_id', $board['id'])
+                ->where('posts.deleted_at', null)
+                ->orderBy('posts.id', 'DESC')
+                ->findAll($limitPerBoard);
+
+            $board['recent_posts'] = $posts;
+            $result[] = $board;
+        }
+
+        return $result;
+    }
 }
