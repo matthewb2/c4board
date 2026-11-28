@@ -1,5 +1,7 @@
 import Link from "next/link";
 
+const GITHUB_URL = "https://github.com/matthewb2/c4board";
+
 const features = [
   {
     title: "클릭 몇 번으로 설치 및 구축",
@@ -36,6 +38,23 @@ const installSteps = [
   },
 ];
 
+function GitHubIcon({ className = "h-4 w-4" }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="currentColor"
+      aria-hidden="true"
+      className={className}
+    >
+      <path
+        fillRule="evenodd"
+        clipRule="evenodd"
+        d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"
+      />
+    </svg>
+  );
+}
+
 export default function C4BoardLandingPage() {
   return (
     <div className="min-h-screen bg-slate-50 text-slate-900">
@@ -65,10 +84,13 @@ export default function C4BoardLandingPage() {
 
           <div className="flex items-center gap-2.5">
             <a
-              href="#install"
-              className="rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-sm font-semibold text-slate-700 transition-colors hover:bg-slate-100"
+              href={GITHUB_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-sm font-semibold text-slate-700 transition-colors hover:bg-slate-100"
             >
-              설치 안내
+              <GitHubIcon />
+              <span>GitHub</span>
             </a>
             <a
               href="#compatibility"
@@ -91,7 +113,7 @@ export default function C4BoardLandingPage() {
 
               <h1 className="mt-5 text-3xl font-extrabold tracking-tight text-slate-900 sm:text-5xl sm:leading-[1.15]">
                 클릭 몇 번으로 완성하는
-                <span className="block text-[#FF512F]">완성형 커뮤니티 보드, c4board</span>
+                <span className="block text-[#FF512F]">커뮤니티 보드 C4Board</span>
               </h1>
 
               <p className="mt-5 max-w-2xl text-base leading-relaxed text-slate-600 sm:text-lg">
@@ -111,15 +133,18 @@ export default function C4BoardLandingPage() {
                   설치 방법 보기
                 </a>
                 <a
-                  href="#features"
-                  className="inline-flex items-center justify-center rounded-xl border border-slate-300 bg-white px-6 py-3.5 text-sm font-bold text-slate-700 transition-colors hover:bg-slate-50"
+                  href={GITHUB_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-300 bg-white px-6 py-3.5 text-sm font-bold text-slate-700 transition-colors hover:bg-slate-50"
                 >
-                  주요 기능 살펴보기
+                  <GitHubIcon />
+                  <span>GitHub 저장소</span>
                 </a>
               </div>
 
               <p className="mt-4 text-xs font-medium text-slate-500">
-                * PHP 및 MariaDB 데이터베이스를 지원하는 웹호스팅·리눅스/윈도우 서버 계정에서 구동됩니다.
+                - PHP 및 MariaDB 데이터베이스를 지원하는 웹호스팅·리눅스/윈도우 서버 계정에서 구동됩니다.
               </p>
             </div>
 
@@ -163,7 +188,7 @@ export default function C4BoardLandingPage() {
 
                 <div className="mt-6 rounded-xl bg-slate-900 p-4 text-xs leading-relaxed text-slate-200">
                   <span className="font-bold text-amber-400">안내:</span> PHP와
-                  MariaDB를 지원하는 계정이 있다면 별도의 별도 상용 SaaS 구독 없이
+                  MariaDB를 지원하는 계정이 있다면 별도의 상용 SaaS 구독 없이
                   직접 설치하여 독립적인 커뮤니티를 운영할 수 있습니다.
                 </div>
               </div>
@@ -258,7 +283,18 @@ export default function C4BoardLandingPage() {
           <p className="font-semibold text-slate-700">
             c4board — PHP &amp; MariaDB 지원 계정용 완성형 커뮤니티 보드
           </p>
-          <p className="text-xs">Built with Next.js &amp; Tailwind CSS</p>
+          <div className="flex items-center gap-4 text-xs">
+            <a
+              href={GITHUB_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 font-semibold text-slate-700 transition-colors hover:text-slate-900"
+            >
+              <GitHubIcon />
+              <span>GitHub</span>
+            </a>
+            <span>Built with Next.js &amp; Tailwind CSS</span>
+          </div>
         </div>
       </footer>
     </div>
