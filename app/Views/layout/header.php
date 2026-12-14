@@ -34,7 +34,21 @@ if (is_file($__customHeader)) {
                 <div class="flex items-center space-x-4">
                     <a href="<?= base_url('list') ?>" class="inline-flex items-center">
                         <!-- h-12 w-auto 클래스를 추가하여 헤더(h-16) 높이에 깔끔하게 맞춤 -->
-                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 265 80" class="h-12 w-auto">
+                       <svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 36 36" fill="none">
+  <defs>
+    <linearGradient id="c4-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FF512F" />
+      <stop offset="100%" stop-color="#DD2476" />
+    </linearGradient>
+    <filter id="c4-shadow" x="-10%" y="-10%" width="120%" height="125%">
+      <feDropShadow dx="0" dy="1" stdDeviation="1" flood-color="#000000" flood-opacity="0.08" />
+    </filter>
+  </defs>
+
+  <rect width="36" height="36" rx="12" fill="url(#c4-grad)" filter="url(#c4-shadow)" />
+
+  <text x="18" y="18" fill="#FFFFFF" font-family="ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, &#39;Segoe UI&#39;, Roboto, sans-serif" font-size="14" font-weight="800" text-anchor="middle" dominant-baseline="central">C4</text>
+</svg>
                             <defs>
                                 <linearGradient id="c4-grad" x1="0%" y1="0%" x2="100%" y2="100%">
                                     <stop offset="0%" stop-color="#FF512F" />
@@ -54,7 +68,7 @@ if (is_file($__customHeader)) {
                             <g transform="translate(74, 51)">
                                 <text font-family="'Noto Sans KR', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" 
                                       font-size="34" font-weight="800" letter-spacing="-0.8">
-                                    <tspan fill="#FF6B4A">c4</tspan><tspan fill="#F8FAFC">board</tspan>
+                                    <tspan fill="#FF6B4A">c4board</tspan>
                                 </text>
                             </g>
                         </svg>
