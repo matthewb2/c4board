@@ -33,6 +33,9 @@ $routes->group('c4bbs', function ($routes) {
 
     $routes->post('loginProcess', 'Auth::loginProcess');
     $routes->get('logout', 'Auth::logout');
+    $routes->get('profile', 'Auth::profile');
+    $routes->get('profile/edit', 'Auth::profileEdit');
+    $routes->post('profile/update', 'Auth::profileUpdate');
 
     // 관리자 페이지 라우트
     $routes->get('admin/layout', 'Admin::layout');

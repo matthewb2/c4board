@@ -83,10 +83,10 @@ if (is_file($__customHeader)) {
                                 <span>관리자 모드</span>
                             </a>
                         <?php endif; ?>
-                        <span class="inline-flex items-center gap-1 text-sm text-slate-400 py-1">
+                        <a href="<?= base_url('profile') ?>" class="inline-flex items-center gap-1 text-sm text-slate-400 py-1 hover:text-white transition-colors">
                             <i class="bi bi-person-check-fill text-slate-300"></i>
                             <span><b class="text-white"><?= session()->get('nickname') ?></b>님</span>
-                        </span>
+                        </a>
                         <a href="<?= base_url('logout') ?>" class="inline-flex items-center gap-1 text-xs bg-slate-700 px-3 py-1.5 rounded hover:bg-slate-600 transition-colors">
                             <i class="bi bi-box-arrow-right"></i>
                             <span>로그아웃</span>

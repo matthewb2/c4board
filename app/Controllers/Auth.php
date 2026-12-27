@@ -91,4 +91,103 @@ public function logout()
     session()->destroy();
     return redirect()->to(base_url('login'))->with('message', '로그아웃 되었습니다.');
 }
+
+// 프로필
+public function profile()
+{
+    $session = session();
+    if (!$session->get('isLoggedIn')) {
+        return redirect()->to(base_url('login'))->with('error', '로그인이 필요합니다.');
+    }
+
+    $model = new UserModel();
+    $user = $model->find($session->get('user_id'));
+
+    if (!$user) {
+        return redirect()->to(base_url('login'))->with('error', '사용자 정보를 찾을 수 없습니다.');
+    }
+
+    $data = [
+        'title' => '내 프로필',
+        'user'  => $user,
+        'model' => $model,
+    ];
+
+    echo view('layout/header', $data);
+    echo view('auth/profile', $data);
+    echo view('layout/footer');
+}
+
+// 프로필 수정
+public function profileEdit()
+{
+    $session = session();
+    if (!$session->get('isLoggedIn')) {
+        return redirect()->to(base_url('login'))->with('error', '로그인이 필요합니다.');
+    }
+
+    $model = new UserModel();
+    $user = $model->find($session->get('user_id'));
+
+    if (!$user) {
+        return redirect()->to(base_url('login'))->with('error', '사용자 정보를 찾을 수 없습니다.');
+    }
+
+    $data = [
+        'title' => '회원정보 수정',
+        'user'  => $user,
+    ];
+
+    echo view('layout/header', $data);
+    echo view('auth/profile_edit', $data);
+    echo view('layout/footer');
+}
+
+// 프로필 업데이트
+public function profileUpdate()
+{
+    $session = session();
+    if (!$session->get('isLoggedIn')) {
+        return redirect()->to(base_url('login'))->with('error', '로그인이 필요합니다.');
+    }
+
+    $model = new UserModel();
+    $userId = $session->get('user_id');
+    $user = $model->find($userId);
+
+    if (!$user) {
+        return redirect()->to(base_url('login'))->with('error', '사용자 정보를 찾을 수 없습니다.');
+    }
+
+    $rules = [
+        'nickname' => 'required|min_length[2]',
+        'email'    => 'permit_empty|valid_email',
+    ];
+
+    $password = $this->request->getPost('password');
+    if (!empty($password)) {
+        $rules['password'] = 'min_length[6]';
+        $rules['password_confirm'] = 'matches[password]';
+    }
+
+    if (!$this->validate($rules)) {
+        return redirect()->back()->withInput()->with('errors', $this->validator->getErrors());
+    }
+
+    $updateData = [
+        'nickname' => $this->request->getPost('nickname'),
+        'email'    => $this->request->getPost('email'),
+    ];
+
+    if (!empty($password)) {
+        $updateData['password'] = $password; // UserModel beforeUpdate가 해싱 처리
+    }
+
+    if ($model->update($userId, $updateData)) {
+        $session->set('nickname', $updateData['nickname']);
+        return redirect()->to(base_url('profile'))->with('message', '회원정보가 수정되었습니다.');
+    }
+
+    return redirect()->back()->withInput()->with('error', '수정 중 오류가 발생했습니다.');
+}
 }
