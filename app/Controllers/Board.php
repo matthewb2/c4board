@@ -18,6 +18,30 @@ class Board extends BaseController
         return $skin !== '' ? $skin : 'default';
     }
 
+    /**
+     * IP 차단 여부 확인 (차단 시 403 응답 반환, 아니면 null)
+     * $boardId가 null이면 전체 게시판(board_id = 0) 차단만 검사합니다.
+     */
+    private function checkIpBan(?int $boardId = null)
+    {
+        $ip = $this->request->getIPAddress();
+        $ipBanModel = new \App\Models\BoardIpBanModel();
+
+        if (! $ipBanModel->isBlocked($ip, $boardId)) {
+            return null;
+        }
+
+        $html = view('layout/header', ['title' => '접근 차단'])
+            . '<div class="max-w-xl mx-auto my-12 bg-white border border-rose-200 rounded-2xl p-10 text-center shadow-sm">'
+            . '<h2 class="text-2xl font-bold text-rose-600 mb-3">IP가 차단되어 접근할 수 없습니다</h2>'
+            . '<p class="text-gray-600">관리자에 의해 차단된 IP 주소로는 이 게시판을 이용할 수 없습니다.</p>'
+            . '<p class="text-xs text-gray-400 mt-4">접속 IP: ' . esc($ip) . '</p>'
+            . '</div>'
+            . view('layout/footer');
+
+        return $this->response->setStatusCode(403)->setBody($html);
+    }
+
     public function index()
     {
         $model = new PostModel();
@@ -26,6 +50,10 @@ class Board extends BaseController
         $code = trim((string) $this->request->getGet('id'));
 
         if ($code === '') {
+            if ($blocked = $this->checkIpBan()) {
+                return $blocked;
+            }
+
             $data = [
                 'title'            => '메인',
                 'boardRecentPosts' => $model->getRecentPostsByBoard(5, true),
@@ -41,6 +69,10 @@ class Board extends BaseController
         $board = $boardModel->where('code', $code)->first();
         if (!$board) {
             throw \CodeIgniter\Exceptions\PageNotFoundException::forPageNotFound();
+        }
+
+        if ($blocked = $this->checkIpBan((int) $board['id'])) {
+            return $blocked;
         }
 
         $data['posts'] = $model->getPostsWithNickname($board['id']);
@@ -93,6 +125,10 @@ class Board extends BaseController
             }
         }
 
+        if ($blocked = $this->checkIpBan($board ? (int) $board['id'] : null)) {
+            return $blocked;
+        }
+
         // 3. 조회수 증가 (선택 사항)
         $model->update($post['id'], ['views' => $post['views'] + 1]);
         $post['views'] = (int) ($post['views'] ?? 0) + 1;
@@ -120,6 +156,10 @@ class Board extends BaseController
 
         if (!$board) throw \CodeIgniter\Exceptions\PageNotFoundException::forPageNotFound();
 
+        if ($blocked = $this->checkIpBan((int) $board['id'])) {
+            return $blocked;
+        }
+
         // DB에 저장된 "질문,답변,정보" 문자열을 배열로 변환
         $categories = [];
         if (!empty($board['categories'])) {
@@ -141,6 +181,11 @@ class Board extends BaseController
     }
     public function store()
     {
+        $postBoardId = (int) $this->request->getPost('board_id');
+        if ($blocked = $this->checkIpBan($postBoardId > 0 ? $postBoardId : null)) {
+            return $blocked;
+        }
+
         $boardPath = config('App')->boardPath; // 'c4bbs'
         $uploadDir = config('App')->uploadDir; // 'uploads'
 
@@ -211,6 +256,10 @@ class Board extends BaseController
         $boardModel = new \App\Models\BoardConfigModel();
         $board = $boardModel->find($post['board_id']);
 
+        if ($blocked = $this->checkIpBan(!empty($post['board_id']) ? (int) $post['board_id'] : null)) {
+            return $blocked;
+        }
+
         $categories = [];
         if ($board && !empty($board['categories'])) {
             $categories = explode(',', $board['categories']);
@@ -249,6 +298,10 @@ class Board extends BaseController
         $post = $model->find($id);
 
         if (!$post) throw \CodeIgniter\Exceptions\PageNotFoundException::forPageNotFound();
+
+        if ($blocked = $this->checkIpBan(!empty($post['board_id']) ? (int) $post['board_id'] : null)) {
+            return $blocked;
+        }
 
         $imgName = $post['image']; // 기본값은 기존 파일명
         $file = $this->request->getFile('userfile');
@@ -299,6 +352,10 @@ class Board extends BaseController
             throw \CodeIgniter\Exceptions\PageNotFoundException::forPageNotFound();
         }
 
+        if ($blocked = $this->checkIpBan(!empty($post['board_id']) ? (int) $post['board_id'] : null)) {
+            return $blocked;
+        }
+
         // 1. 서버에서 실제 이미지 파일 삭제
         if ($post['image'] && file_exists($targetPath . DIRECTORY_SEPARATOR . $post['image'])) {
             unlink($targetPath . DIRECTORY_SEPARATOR . $post['image']);
@@ -318,6 +375,10 @@ class Board extends BaseController
 
         if (!$post) {
             throw \CodeIgniter\Exceptions\PageNotFoundException::forPageNotFound();
+        }
+
+        if ($blocked = $this->checkIpBan(!empty($post['board_id']) ? (int) $post['board_id'] : null)) {
+            return $blocked;
         }
 
         $type = $this->request->getPost('type');

@@ -53,6 +53,8 @@ $routes->get('admin/boardPosts/(:num)', 'Admin::boardPosts/$1');
 $routes->get('admin/boardEdit/(:num)', 'Admin::boardEdit/$1');
 $routes->post('admin/boardUpdate/(:num)', 'Admin::boardUpdate/$1');
 $routes->get('admin/boardDelete/(:num)', 'Admin::boardDelete/$1');
+$routes->post('admin/ipBanStore', 'Admin::ipBanStore');
+$routes->post('admin/ipBanDelete/(:num)', 'Admin::ipBanDelete/$1');
 
 $routes->get('admin/userEdit/(:num)', 'Admin::userEdit/$1');
 $routes->post('admin/userUpdate/(:num)', 'Admin::userUpdate/$1');

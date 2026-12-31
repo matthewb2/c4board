@@ -133,5 +133,16 @@ EOD;
             UNIQUE KEY post_voter_unique (post_id, voter_key),
             KEY idx_post_id (post_id)
         )");
+
+        // board_ip_bans 테이블 (board_id = 0 이면 모든 게시판에 적용)
+        $db->query("CREATE TABLE IF NOT EXISTS board_ip_bans (
+            id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+            board_id INT UNSIGNED NOT NULL DEFAULT 0,
+            ip_address VARCHAR(45) NOT NULL,
+            created_at DATETIME NULL,
+            updated_at DATETIME NULL,
+            UNIQUE KEY board_ip_unique (board_id, ip_address),
+            KEY idx_ip_address (ip_address)
+        )");
     }
 }

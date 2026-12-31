@@ -295,11 +295,15 @@ class Admin extends BaseController
 
         if (!$board) throw \CodeIgniter\Exceptions\PageNotFoundException::forPageNotFound();
 
+        $ipBanModel = new \App\Models\BoardIpBanModel();
+
         $data = [
             'title'      => '게시판 설정 수정',
             'activeMenu' => 'posts',
             'board'      => $board,
             'skins'      => \App\Libraries\SkinResolver::listAvailableSkins(),
+            'ipBans'     => $ipBanModel->getForBoard((int) $board['id']),
+            'clientIp'   => $this->request->getIPAddress(),
         ];
 
         return view('admin/board_edit', $data);
@@ -346,10 +350,87 @@ class Admin extends BaseController
 
         // 실제 서비스에서는 해당 게시판에 글이 있으면 삭제를 막는 로직이 필요할 수 있습니다.
         if ($model->delete($id)) {
+            $ipBanModel = new \App\Models\BoardIpBanModel();
+            $ipBanModel->where('board_id', (int) $id)->delete();
+
             return redirect()->to(base_url('admin/posts'))->with('message', '게시판이 삭제되었습니다.');
         }
 
         return redirect()->back()->with('error', '삭제 중 오류가 발생했습니다.');
+    }
+
+    // 차단할 IP 등록 처리
+    public function ipBanStore()
+    {
+        $boardId = (int) $this->request->getPost('board_id');
+        $boardModel = new \App\Models\BoardConfigModel();
+
+        if ($boardId <= 0 || !$boardModel->find($boardId)) {
+            return redirect()->to(base_url('admin/posts'))->with('error', '게시판 정보를 찾을 수 없습니다.');
+        }
+
+        $rules = [
+            'ip_address' => [
+                'label' => 'IP 주소',
+                'rules' => 'required|valid_ip|max_length[45]',
+            ],
+        ];
+
+        if (!$this->validate($rules)) {
+            return redirect()->to(base_url('admin/boardEdit/' . $boardId))
+                ->withInput()
+                ->with('errors', $this->validator->getErrors());
+        }
+
+        $ip = trim((string) $this->request->getPost('ip_address'));
+        $applyAll = (bool) $this->request->getPost('apply_all');
+        $targetBoardId = $applyAll ? 0 : $boardId;
+
+        $ipBanModel = new \App\Models\BoardIpBanModel();
+        $exists = $ipBanModel->where('board_id', $targetBoardId)->where('ip_address', $ip)->first();
+
+        if ($exists) {
+            $message = $applyAll
+                ? '이미 모든 게시판에 차단된 IP 주소입니다.'
+                : '이미 이 게시판에 차단된 IP 주소입니다.';
+
+            return redirect()->to(base_url('admin/boardEdit/' . $boardId))->with('error', $message);
+        }
+
+        if ($ipBanModel->insert(['board_id' => $targetBoardId, 'ip_address' => $ip])) {
+            $message = $applyAll
+                ? '모든 게시판에 적용할 IP 차단이 등록되었습니다.'
+                : '해당 게시판에 IP 차단이 등록되었습니다.';
+
+            return redirect()->to(base_url('admin/boardEdit/' . $boardId))->with('message', $message);
+        }
+
+        return redirect()->to(base_url('admin/boardEdit/' . $boardId))->with('error', 'IP 차단 등록 중 오류가 발생했습니다.');
+    }
+
+    // IP 차단 해제 처리
+    public function ipBanDelete($id = null)
+    {
+        $returnBoardId = (int) $this->request->getPost('return_board_id');
+        $ipBanModel = new \App\Models\BoardIpBanModel();
+
+        $ban = $ipBanModel->find($id);
+        if ($ban) {
+            $ipBanModel->delete((int) $id);
+            $message = 'IP 차단이 해제되었습니다.';
+        } else {
+            $message = null;
+        }
+
+        $redirectUrl = $returnBoardId > 0
+            ? base_url('admin/boardEdit/' . $returnBoardId)
+            : base_url('admin/posts');
+
+        if ($message !== null) {
+            return redirect()->to($redirectUrl)->with('message', $message);
+        }
+
+        return redirect()->to($redirectUrl)->with('error', '차단 정보를 찾을 수 없습니다.');
     }
 
     public function users()
