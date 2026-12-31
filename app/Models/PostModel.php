@@ -13,7 +13,7 @@ class PostModel extends Model
     protected $returnType     = 'array';
     protected $useSoftDeletes = true; // 삭제 시 데이터 유지
 
-    protected $allowedFields = ['board_id', 'user_id', 'categories', 'title', 'content', 'writer', 'image', 'views'];
+    protected $allowedFields = ['board_id', 'user_id', 'categories', 'title', 'content', 'writer', 'image', 'views', 'likes', 'dislikes'];
 
     // 자동 타임스탬프 설정
     protected $useTimestamps = true;

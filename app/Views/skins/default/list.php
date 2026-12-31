@@ -58,6 +58,15 @@
                                     <i class="bi bi-eye text-gray-400"></i>
                                     <?= number_format($post['views']) ?>
                                 </span>
+                                <span class="text-gray-300">·</span>
+                                <span class="inline-flex items-center gap-1 text-blue-600">
+                                    <i class="bi bi-hand-thumbs-up"></i>
+                                    <?= (int) ($post['likes'] ?? 0) ?>
+                                </span>
+                                <span class="inline-flex items-center gap-1 text-rose-500">
+                                    <i class="bi bi-hand-thumbs-down"></i>
+                                    <?= (int) ($post['dislikes'] ?? 0) ?>
+                                </span>
                             </div>
                         </a>
                     </div>
@@ -88,6 +97,12 @@
                                     <span>조회</span>
                                 </span>
                             </th>
+                            <th class="px-6 py-4 text-sm font-bold text-gray-500 w-24 text-center">
+                                <span class="inline-flex items-center justify-center gap-1">
+                                    <i class="bi bi-hand-thumbs-up"></i>
+                                    <span>추천</span>
+                                </span>
+                            </th>
                         </tr>
                     </thead>
                     <tbody class="divide-y divide-gray-100">
@@ -108,6 +123,12 @@
                                 <td class="px-6 py-4 text-sm text-gray-700 text-center"><?= esc($post['writer_nickname'] ?? $post['writer']) ?></td>
                                 <td class="px-6 py-4 text-sm text-gray-400 text-center"><?= date('Y.m.d', strtotime($post['created_at'])) ?></td>
                                 <td class="px-6 py-4 text-sm text-gray-400 text-center"><?= number_format($post['views']) ?></td>
+                                <td class="px-6 py-4 text-sm text-center">
+                                    <span class="inline-flex items-center gap-2 justify-center">
+                                        <span class="text-blue-600 font-medium"><i class="bi bi-hand-thumbs-up"></i> <?= (int) ($post['likes'] ?? 0) ?></span>
+                                        <span class="text-rose-500 font-medium"><i class="bi bi-hand-thumbs-down"></i> <?= (int) ($post['dislikes'] ?? 0) ?></span>
+                                    </span>
+                                </td>
                             </tr>
                         <?php endforeach; ?>
                     </tbody>

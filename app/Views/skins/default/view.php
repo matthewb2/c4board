@@ -1,5 +1,18 @@
 <div class="bg-white shadow-xl rounded-2xl overflow-hidden border border-gray-100">
     <div class="p-8">
+        <?php if (session()->getFlashdata('message')): ?>
+            <div class="bg-green-100 border border-green-400 text-green-700 px-4 py-3 rounded mb-4 flex items-center gap-2" role="alert">
+                <i class="bi bi-check-circle-fill text-green-600"></i>
+                <span><?= esc(session()->getFlashdata('message')) ?></span>
+            </div>
+        <?php endif; ?>
+        <?php if (session()->getFlashdata('error')): ?>
+            <div class="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded mb-4 flex items-center gap-2" role="alert">
+                <i class="bi bi-exclamation-circle-fill text-red-600"></i>
+                <span><?= esc(session()->getFlashdata('error')) ?></span>
+            </div>
+        <?php endif; ?>
+
         <h2 class="text-2xl font-extrabold text-gray-900 mb-4"><?= esc($post['title']) ?></h2>
 
         <div class="flex items-center text-sm text-gray-500 space-x-4 mb-8 pb-6 border-b border-gray-100">
@@ -33,6 +46,27 @@
                 </div>
             </div>
         <?php endif; ?>
+
+        <div class="mt-10 pt-6 border-t border-gray-100 flex items-center justify-center gap-4">
+            <form action="<?= base_url('vote/' . $post['id']) ?>" method="post">
+                <?= csrf_field() ?>
+                <input type="hidden" name="type" value="like">
+                <button type="submit" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl border border-blue-200 bg-blue-50 text-blue-700 hover:bg-blue-100 transition font-semibold">
+                    <i class="bi bi-hand-thumbs-up-fill"></i>
+                    <span>추천</span>
+                    <span class="ml-1 inline-flex items-center justify-center min-w-6 px-2 py-0.5 rounded-full bg-white text-blue-700 text-sm font-bold border border-blue-200"><?= (int) ($post['likes'] ?? 0) ?></span>
+                </button>
+            </form>
+            <form action="<?= base_url('vote/' . $post['id']) ?>" method="post">
+                <?= csrf_field() ?>
+                <input type="hidden" name="type" value="dislike">
+                <button type="submit" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl border border-rose-200 bg-rose-50 text-rose-700 hover:bg-rose-100 transition font-semibold">
+                    <i class="bi bi-hand-thumbs-down-fill"></i>
+                    <span>비추천</span>
+                    <span class="ml-1 inline-flex items-center justify-center min-w-6 px-2 py-0.5 rounded-full bg-white text-rose-700 text-sm font-bold border border-rose-200"><?= (int) ($post['dislikes'] ?? 0) ?></span>
+                </button>
+            </form>
+        </div>
 
     </div>
 

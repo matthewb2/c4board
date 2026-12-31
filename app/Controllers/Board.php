@@ -310,4 +310,49 @@ class Board extends BaseController
         //return redirect()->to(base_url('list'))->with('message', '게시글과 첨부파일이 안전하게 삭제되었습니다.');
         return redirect()->to('/admin/boardPosts/1')->withInput();
     }
+
+    public function vote($id = null)
+    {
+        $model = new \App\Models\PostModel();
+        $post = $model->find($id);
+
+        if (!$post) {
+            throw \CodeIgniter\Exceptions\PageNotFoundException::forPageNotFound();
+        }
+
+        $type = $this->request->getPost('type');
+        if (! in_array($type, ['like', 'dislike'], true)) {
+            return redirect()->back()->with('error', '잘못된 요청입니다.');
+        }
+
+        $session = session();
+        $userId = $session->get('user_id');
+        if ($userId) {
+            $voterKey = 'user:' . $userId;
+        } else {
+            $voterKey = 'guest:' . session_id();
+        }
+
+        $db = \Config\Database::connect();
+        $builder = $db->table('post_votes');
+        $existing = $builder->where('post_id', $id)->where('voter_key', $voterKey)->get()->getRowArray();
+
+        if ($existing) {
+            return redirect()->back()->with('error', '이미 추천/비추천에 참여했습니다.');
+        }
+
+        $builder->insert([
+            'post_id'    => (int) $id,
+            'user_id'    => $userId ? (int) $userId : null,
+            'voter_key'  => $voterKey,
+            'vote_type'  => $type,
+            'created_at' => gmdate('Y-m-d H:i:s'),
+        ]);
+
+        $field = $type === 'like' ? 'likes' : 'dislikes';
+        $db->table('posts')->set($field, $field . '+1', false)->where('id', $id)->update();
+
+        $message = $type === 'like' ? '추천했습니다.' : '비추천했습니다.';
+        return redirect()->back()->with('message', $message);
+    }
 }

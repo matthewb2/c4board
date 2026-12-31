@@ -116,8 +116,22 @@ EOD;
             content TEXT,
             image VARCHAR(255),
             views INT DEFAULT 0,
+            likes INT UNSIGNED DEFAULT 0,
+            dislikes INT UNSIGNED DEFAULT 0,
             created_at DATETIME,
             updated_at DATETIME
+        )");
+
+        // post_votes 테이블
+        $db->query("CREATE TABLE IF NOT EXISTS post_votes (
+            id INT AUTO_INCREMENT PRIMARY KEY,
+            post_id INT UNSIGNED NOT NULL,
+            user_id INT UNSIGNED NULL,
+            voter_key VARCHAR(64) NOT NULL,
+            vote_type VARCHAR(10) NOT NULL,
+            created_at DATETIME NULL,
+            UNIQUE KEY post_voter_unique (post_id, voter_key),
+            KEY idx_post_id (post_id)
         )");
     }
 }

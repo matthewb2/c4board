@@ -77,9 +77,7 @@ export default function C4BoardLandingPage() {
 
   <text x="18" y="18" fill="#FFFFFF" font-family="ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, &#39;Segoe UI&#39;, Roboto, sans-serif" font-size="14" font-weight="800" text-anchor="middle" dominant-baseline="central">C4</text>
 </svg>
-            <span className="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-[#FF512F] to-[#DD2476] text-sm font-extrabold text-white shadow-sm">
-              C4
-            </span>
+            
             <span className="text-xl font-extrabold tracking-tight text-slate-900">
               c4<span className="text-[#FF512F]">board</span>
             </span>
@@ -120,7 +118,7 @@ export default function C4BoardLandingPage() {
       <main>
         {/* 히어로 섹션 */}
         <section className="border-b border-slate-200 bg-white">
-          <div className="mx-auto grid max-w-6xl gap-10 px-4 py-16 sm:px-6 lg:grid-cols-12 lg:items-center lg:py-24">
+          <div className="mx-auto grid max-w-6xl gap-10 px-4 py-6 sm:px-6 lg:grid-cols-12 lg:items-center lg:py-6">
             <div className="lg:col-span-7">
               <div className="inline-flex items-center gap-2 rounded-full border border-orange-200 bg-orange-50 px-3.5 py-1 text-xs font-bold text-[#E04324]">
                 <span>PHP · MariaDB 지원 계정 설치형 완성형 보드</span>

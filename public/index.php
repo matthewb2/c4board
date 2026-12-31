@@ -56,4 +56,11 @@ $paths = new Paths();
 // LOAD THE FRAMEWORK BOOTSTRAP FILE
 require $paths->systemDirectory . '/Boot.php';
 
+// app.baseURL이 http://localhost:8080/c4bbs/ 이므로, /c4bbs/ 하위 요청의 프론트 컨트롤러 경로를
+// /c4bbs/index.php로 맞춰 CI4가 baseURL 기준 상대 경로(routePath)를 올바르게 계산하도록 합니다.
+$requestPath = parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH) ?? '/';
+if ($requestPath === '/c4bbs' || str_starts_with($requestPath, '/c4bbs/')) {
+    $_SERVER['SCRIPT_NAME'] = '/c4bbs/index.php';
+}
+
 exit(Boot::bootWeb($paths));
